@@ -1,0 +1,14 @@
+name: leeke-404-monitor
+on:
+  schedule:
+    - cron: '0 13,21 * * *'
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 monitor.py ${{ github.event.schedule == '30 9 * * *' && 'sitemap' || 'key' }}
+        env:
+          CHAT_WEBHOOK: ${{ secrets.CHAT_WEBHOOK }}
