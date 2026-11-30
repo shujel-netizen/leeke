@@ -1,9 +1,11 @@
 name: leeke-404-monitor
+
 on:
   schedule:
     - cron: '0 13,21 * * *'
     - cron: '30 9 * * *'
   workflow_dispatch:
+
 jobs:
   check:
     runs-on: ubuntu-latest
